@@ -1,0 +1,5 @@
+import { Nav } from '@/components/Nav';
+import { Footer } from '@/components/Footer';
+export default function SiteLayout({ children }: { children: React.ReactNode }) {
+  return (<><a href="#main" className="sr-only focus:not-sr-only">Skip to content</a><Nav /><main id="main">{children}</main><Footer /></>);
+}
