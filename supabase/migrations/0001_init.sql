@@ -176,6 +176,14 @@ create policy "dd docs read own" on storage.objects for select to authenticated 
 drop policy if exists "dd docs delete own" on storage.objects;
 create policy "dd docs delete own" on storage.objects for delete to authenticated using (bucket_id = 'dd-documents' and (storage.foldername(name))[1] = auth.uid()::text);
 
+-- ───────── table privileges (RLS still restricts rows; newer Supabase projects do not auto-grant these) ─────────
+grant usage on schema public to anon, authenticated;
+grant select on public.dd_profiles to authenticated;
+grant select, insert, update, delete on public.dd_projects, public.dd_documents, public.dd_messages, public.dd_grid_columns, public.dd_grid_cells, public.dd_reports to authenticated;
+grant select on public.dd_usage_events to authenticated;
+grant select, insert, update, delete on public.dd_notifications to authenticated;
+grant insert on public.dd_contact_messages to anon, authenticated;
+
 -- trigger on auth.users must be created last (needs notifications table)
 drop trigger if exists dd_on_auth_user_created on auth.users;
 create trigger dd_on_auth_user_created after insert on auth.users for each row execute function public.dd_handle_new_user();
